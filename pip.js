@@ -17,6 +17,24 @@ if ($('.hero')) {
   const popup = $('#cert-pop'), openCert = $('.cert-trigger')
   let current = 0, paused = reduced.matches, onScreen = true, timer
   const interval = 6800
+  let target = 0
+  function prepareSlide(index,priority='low') {
+    const img = slides[index]
+    if(img.dataset.file) {
+      img.fetchPriority = priority
+      if(img.dataset.set) img.srcset = img.dataset.set
+      img.src = img.dataset.file
+      delete img.dataset.file
+    }
+    return img
+  }
+  function warmNext(){
+    if(paused || !onScreen || document.hidden || player.open || navigator.connection?.saveData) return
+    prepareSlide((current + 1) % slides.length)
+  }
+  const firstReady=() => setTimeout(warmNext,700)
+  if(slides[0].complete) firstReady()
+  else slides[0].addEventListener('load',firstReady,{once:true})
   function schedule() {
     clearTimeout(timer)
     const active = !paused && onScreen && !document.hidden && !player.open
@@ -27,13 +45,28 @@ if ($('.hero')) {
     if(active) timer = setTimeout(() => showSlide(current + 1),interval)
   }
   function showSlide(number) {
-    current = (number + slides.length) % slides.length
+    target = (number + slides.length) % slides.length
+    clearTimeout(timer)
+    const index = target, img = prepareSlide(index, 'high')
+    if(img.complete === false) {
+      img.onload = () => {
+        img.onload = null
+        if(target === index) showSlide(index)
+      }
+      img.onerror = () => {
+        if(target === index) schedule()
+      }
+      return
+    }
+    if(img.naturalWidth === 0) { schedule(); return }
+    current = index
     slides.forEach((slide,i) => {
       slide.classList.toggle('on', i === current)
       slide.setAttribute('aria-hidden', i !== current)
       dots[i].setAttribute('aria-pressed', i === current)
     })
     title.textContent = slides[current].dataset.label
+    if (img.complete) setTimeout(warmNext,900)
     schedule()
   }
   dots.forEach((dot,i) => dot.onclick = () => showSlide(i))
@@ -98,7 +131,9 @@ if ($('.hero')) {
   let generation = 0, temporary, fetchFilm
   let service
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    service = navigator.serviceWorker.register('./pip-film-worker.js').catch(() => null)
+    const register = () => { service = navigator.serviceWorker.register('./pip-film-worker.js').catch(() => null) }
+    if ('requestIdleCallback' in window) requestIdleCallback(register,{timeout:2300})
+    else setTimeout(register,1100)
   }
   function streaming() {
     return service && navigator.serviceWorker.controller?.scriptURL === new URL('pip-film-worker.js', document.baseURI).href
@@ -159,7 +194,8 @@ if ($('.hero')) {
     const id = button.dataset.film, article = document.getElementById('film'+id)
     $('#filmTitle').textContent = article.querySelector('h3').textContent
     player.querySelector('p').textContent = article.querySelector('p').textContent
-    video.poster = article.querySelector('img').src
+    const thumbnail=article.querySelector('img')
+    video.poster = thumbnail.currentSrc || thumbnail.src
     player.showModal()
     schedule()
     startVideo(id)

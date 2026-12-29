@@ -6,9 +6,9 @@
   <title>Punjab Inclusivity Program — E-Certificate & Member Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" /><noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="styles.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script defer fetchpriority="low" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <link rel="canonical" href="https://punjabinclusivityprogram.site/certificates/index.html"></head>
 <body>
   <div class="ambient-bg"></div>
@@ -21,7 +21,7 @@
     <!-- Top Executive Navigation -->
     <header class="topbar">
       <div class="brand">
-        <img onerror="this.onerror=null;this.src='../pip.png'" src="https://res.cloudinary.com/zpk1lvh8/image/upload/v1788480704/844a062e-adc7-458f-8c9a-98fe862c2c1e_2_wxy3rz_2.png" alt="Punjab Inclusivity Program Logo" />
+        <img onerror="this.onerror=null;this.src='../pip.png'" src="../fast/pip-112.webp" alt="Punjab Inclusivity Program Logo" data-source="https://res.cloudinary.com/zpk1lvh8/image/upload/v1788480704/844a062e-adc7-458f-8c9a-98fe862c2c1e_2_wxy3rz_2.png" data-original="../pip.png" />
         <div class="brand-text">
           <div class="brand-title">Punjab Inclusivity Program</div>
           <div class="brand-sub">Official E-Certificate Portal</div>
@@ -39,7 +39,7 @@
       <div class="auth-hero">
         <div>
           <div class="auth-logo-row">
-            <img onerror="this.onerror=null;this.src='../pip.png'" src="https://res.cloudinary.com/zpk1lvh8/image/upload/v1788480704/844a062e-adc7-458f-8c9a-98fe862c2c1e_2_wxy3rz_2.png" alt="PIP Official Seal" />
+            <img onerror="this.onerror=null;this.src='../pip.png'" src="../fast/pip-112.webp" alt="PIP Official Seal" data-source="https://res.cloudinary.com/zpk1lvh8/image/upload/v1788480704/844a062e-adc7-458f-8c9a-98fe862c2c1e_2_wxy3rz_2.png" data-original="../pip.png" />
             <div>
               <div style="font-weight:800;font-size:16px;color:#fff">Punjab Inclusivity Program</div>
               <div style="font-size:11.5px;color:var(--gold-bright);letter-spacing:0.08em;text-transform:uppercase;font-weight:700">Verified Digital Credentials</div>
@@ -372,7 +372,7 @@
       </div>
 
       <div class="fs-canvas-wrap">
-        <canvas id="fsCanvas" width="1600" height="1100"></canvas>
+        <div role="status" id="artStatus" style="padding:12px" hidden></div><canvas id="fsCanvas" width="1600" height="1100"></canvas>
       </div>
 
       <!-- Official Remarks Section Directly Beneath Certificate -->
@@ -417,8 +417,7 @@
   <div id="toastWrap" class="toast-wrap"></div>
 
   <script src="config.js"></script>
-  <script src="pip-assets.js"></script>
-  <script src="pip-cert-engine.js"></script>
+  <script src="pip-cert-engine.js?v=fast2" data-certificate-art="pip-assets.js"></script>
   <script>
   (function(){
     const {
@@ -571,11 +570,23 @@
       $('fsViewer').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
 
+      const downloadButtons = [$('btnDlPngBoth'), $('btnDlPdfCert'), $('btnDlPdfBoth')]
+      const status = $('artStatus')
+      status.textContent='Preparing your certificate…'
+      status.hidden=false
+      $('fsCanvas').style.visibility='hidden'
+      downloadButtons.forEach(b => b.disabled=true)
       onAssetsReady(() => {
+        if (currentCert !== rec) return
         renderCertificate($('fsCanvas'), Object.assign({}, rec.cert || {}, {
           name: rec.name,
           reference: rec.reference
         }));
+        $('fsCanvas').style.visibility=''
+        status.hidden=true
+        downloadButtons.forEach(b => b.disabled=false)
+      }, () => {
+        if (currentCert === rec) status.textContent='Certificate artwork could not load. Check your connection and open the certificate again.'
       });
 
       const parts = [];

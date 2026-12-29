@@ -6,21 +6,28 @@
     bronze:{main:'#a96b45',light:'#e8c2a5',dark:'#70412b',label:'BRONZE'}
   };
   const IMAGES = {};
-  let readyCount = 0;
-  const assetEntries = Object.entries(window.PIP_ASSETS || {});
-  const listeners = [];
-
-  assetEntries.forEach(([k, src]) => {
-    const im = new Image();
-    im.onload = () => { readyCount++; if (readyCount === assetEntries.length) listeners.forEach(fn => fn()); };
-    im.onerror = () => { readyCount++; };
-    im.src = src;
-    IMAGES[k] = im;
-  });
-
-  function onAssetsReady(fn){
-    if (assetEntries.length === 0 || readyCount === assetEntries.length) fn();
-    else listeners.push(fn);
+  const lazyArt = document.currentScript?.dataset.certificateArt
+  let artwork
+  function loadArtwork(){
+    if (artwork) return artwork
+    const source = window.PIP_ASSETS || !lazyArt ? Promise.resolve() : new Promise((resolve,reject) => {
+      const script=document.createElement('script')
+      script.src=lazyArt
+      script.onload=()=>{ script.remove(); window.PIP_ASSETS ? resolve() : reject(new Error('Missing certificate art')) }
+      script.onerror=()=>{ script.remove(); reject(new Error('Certificate request failed')) }
+      document.head.appendChild(script)
+    })
+    artwork = source.then(()=>Promise.all(Object.entries(window.PIP_ASSETS || {}).map(([key,src])=>new Promise((resolve,reject)=>{
+      const image=new Image()
+      image.onload=()=>{IMAGES[key]=image;resolve()}
+      image.onerror=()=>reject(new Error('Could not decode certificate art'))
+      image.src=src
+    })))).catch(error=>{artwork=null;throw error})
+    return artwork
+  }
+  if(!lazyArt && window.PIP_ASSETS) loadArtwork().catch(()=>{})
+  function onAssetsReady(fn,failed){
+    loadArtwork().then(fn,failed||(()=>toast('Could not load certificate artwork. Please try again.','error')))
   }
   function escapeHtml(v){
     return String(v ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
