@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIP Chief Director Portal | Final Approval &amp; Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link rel="stylesheet" href="styles.css">
+<meta name="robots" content="noindex"><meta name="robots" content="noindex"></head>
+<body>
+<div class="ambient-bg"></div><div class="ambient-grid"></div><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark" style="background:#fff;padding:3px"><img src="https://res.cloudinary.com/zpk1lvh8/image/upload/v1788480704/844a062e-adc7-458f-8c9a-98fe862c2c1e_2_wxy3rz_2.png" alt="PIP" style="width:100%;height:100%;object-fit:contain"></div>
+      <div>
+        <h1>PIP Chief Director Portal</h1>
+        <p>Final Approval, Remarks &amp; Official Certificate Studio</p>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <span class="conn-pill" id="connPill">Checking...</span>
+      <button class="btn btn-light btn-sm" id="tabQ" style="display:none" type="button">Approval Queue</button>
+      <button class="btn btn-light btn-sm" id="tabS" style="display:none" type="button">Certificate Studio</button>
+      <button class="btn btn-light btn-sm" id="logoutBtn" style="display:none" type="button">Logout</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div id="loginCard" class="card login-card">
+    <h2>Chief Director Sign In</h2>
+    <p class="sub">Restricted executive portal for final approval, official remarks, and issuing Gold/Silver/Bronze e-certificates.</p>
+    <form id="loginForm">
+      <div style="margin-bottom:14px"><label for="u">Username</label><input id="u" type="text" required placeholder="Enter Chief Director username"></div>
+      <div style="margin-bottom:18px"><label for="p">Password</label><input id="p" type="password" required placeholder="••••••••"></div>
+      <button class="btn btn-gold" style="width:100%" id="loginBtn" type="submit">Sign In as Chief Director</button>
+    </form>
+  </div>
+
+  <div id="dashWrap" style="display:none">
+    <div id="queuePane">
+      <div class="kpi-grid" id="kpis"></div>
+      <div class="card">
+        <div class="filter-bar">
+          <div class="filter-pills" id="filters">
+            <button class="pill-btn active" data-f="all">All</button>
+            <button class="pill-btn" data-f="pending_director">Ready for Final Approval</button>
+            <button class="pill-btn" data-f="pending_head">Awaiting Head</button>
+            <button class="pill-btn" data-f="approved">Issued</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <input id="searchBox" type="text" placeholder="Filter name, Ref ID..." style="max-width:250px">
+            <button class="btn btn-light btn-sm" id="refreshBtn" type="button">↻ Refresh</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Ref ID</th><th>Member</th><th>Designation &amp; Duration</th><th>Head Remarks</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="studioPane" style="display:none">
+      <div class="studio-grid">
+        <div class="card">
+          <h3>Certificate Studio</h3>
+          <p class="sub">Customize and export any PIP certificate directly.</p>
+          <div style="margin-bottom:12px"><label for="st_recipient">Recipient Name</label><input id="st_recipient" type="text" value="Recipient Name"></div>
+          <div class="row2" style="margin-bottom:12px">
+            <div><label for="st_category">Category</label><select id="st_category"><option value="gold">Gold</option><option value="silver">Silver</option><option value="bronze">Bronze</option></select></div>
+            <div><label for="st_date">Issue Date</label><input id="st_date" type="date"></div>
+          </div>
+          <div style="margin-bottom:12px"><label for="st_title">Heading</label><input id="st_title" type="text" value="CERTIFICATE OF APPRECIATION"></div>
+          <div style="margin-bottom:12px"><label for="st_role">Recognition Text</label><textarea id="st_role">In recognition of your exceptional dedication, leadership, and valuable contributions for Punjab Inclusivity Program.</textarea></div>
+          <div class="row2" style="margin-bottom:12px">
+            <div><label for="st_signatory">Signatory</label><input id="st_signatory" type="text" value="TALHA WAHEED ASADI"></div>
+            <div><label for="st_position">Designation</label><input id="st_position" type="text" value="CHIEF PROGRAM DIRECTOR · PUNJAB INCLUSIVITY PROGRAM"></div>
+          </div>
+          <div style="margin-bottom:12px"><label for="st_extra">Additional Signatory</label><select id="st_extra"><option value="none">Off</option><option value="fatima">Fatima Mudassar — President</option><option value="abubakar">Abu Bakar — Deputy Director</option></select></div>
+          <div id="st_abuWrap" style="display:none;margin-bottom:12px"><label for="st_abuFile">Upload Abu Bakar Signature</label><input id="st_abuFile" type="file" accept="image/png,image/jpeg,image/webp"></div>
+          <div style="margin-bottom:14px"><label for="st_ref">Reference Number</label><input id="st_ref" type="text" readonly></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">
+            <button class="btn btn-navy" id="st_png" type="button">⬇ PNG</button>
+            <button class="btn btn-gold" id="st_pdf" type="button">⬇ PDF</button>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <h3 style="margin:0">Live Preview</h3><span class="badge badge-approved" id="st_badge">GOLD · 1600×1100</span>
+          </div>
+          <div class="canvas-wrap"><canvas id="studioCanvas" width="1600" height="1100"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="modal-backdrop" id="modal">
+  <div class="modal">
+    <div class="modal-head"><h3 id="mTitle">Final Approval</h3><button class="btn btn-light btn-sm" id="mClose" type="button">✕ Close</button></div>
+    <div class="modal-body" id="mBody"></div>
+    <div class="modal-foot" id="mFoot"></div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+<footer>Punjab Inclusivity Program · Private Chief Director Portal</footer>
+
+<script src="config.js"></script>
+<script src="pip-assets.js"></script>
+<script src="pip-cert-engine.js"></script>
+<script>
+const { API, PALETTE, escapeHtml, fmtDate, statusBadge, toast, renderCertificate, downloadPNG, downloadPDF, updateConnPill, onAssetsReady } = window.PIP;
+const $ = id => document.getElementById(id);
+let dirPass='', allApps=[], filter='all', abuImg=null;
+updateConnPill();
+$('st_date').value = new Date().toISOString().slice(0,10);
+
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('loginBtn').disabled = true;
+  try {
+    const res = await API.login('director', $('u').value.trim(), $('p').value);
+    if (!res.ok) return toast(res.error||'Invalid credentials', 'err');
+    dirPass = $('p').value;
+    $('loginCard').style.display='none'; $('dashWrap').style.display='block';
+    ['tabQ','tabS','logoutBtn'].forEach(id => $(id).style.display='inline-flex');
+    await loadData();
+    onAssetsReady(drawStudio);
+  } catch(err) { toast(err.message, 'err'); }
+  finally { $('loginBtn').disabled = false; }
+});
+$('logoutBtn').onclick = () => { dirPass=''; $('dashWrap').style.display='none'; $('loginCard').style.display='block'; ['tabQ','tabS','logoutBtn'].forEach(id=>$(id).style.display='none'); $('p').value=''; };
+$('tabQ').onclick = () => { $('queuePane').style.display='block'; $('studioPane').style.display='none'; };
+$('tabS').onclick = () => { $('queuePane').style.display='none'; $('studioPane').style.display='block'; drawStudio(); };
+$('refreshBtn').onclick = loadData;
+$('searchBox').oninput = render;
+$('filters').onclick = e => {
+  const b = e.target.closest('[data-f]'); if (!b) return;
+  filter = b.dataset.f;
+  $('filters').querySelectorAll('.pill-btn').forEach(x => x.classList.toggle('active', x===b));
+  render();
+};
+
+async function loadData(){
+  try {
+    const res = await API.list('director', dirPass);
+    if (!res.ok) return toast(res.error||'Failed to load', 'err');
+    allApps = res.records || [];
+    render();
+  } catch(err) { toast(err.message, 'err'); }
+}
+
+function render(){
+  const r = allApps.filter(a=>a.status==='pending_director').length;
+  const h = allApps.filter(a=>a.status==='pending_head').length;
+  const o = allApps.filter(a=>a.status==='approved').length;
+  $('kpis').innerHTML = `
+    <div class="kpi"><div class="k-lbl">Total</div><div class="k-val">${allApps.length}</div></div>
+    <div class="kpi"><div class="k-lbl">Ready to Approve</div><div class="k-val" style="color:var(--info)">${r}</div></div>
+    <div class="kpi"><div class="k-lbl">Awaiting Head</div><div class="k-val" style="color:var(--warn)">${h}</div></div>
+    <div class="kpi"><div class="k-lbl">Published</div><div class="k-val" style="color:var(--ok)">${o}</div></div>`;
+  const q = $('searchBox').value.trim().toLowerCase();
+  const rows = allApps.filter(a => (filter==='all'||a.status===filter) && (!q || a.name.toLowerCase().includes(q) || a.reference.toLowerCase().includes(q)));
+  $('tbody').innerHTML = rows.length ? rows.map(a => `<tr>
+    <td><strong>${escapeHtml(a.reference)}</strong></td>
+    <td><strong>${escapeHtml(a.name)}</strong><div style="font-size:11.5px;color:var(--muted)">${escapeHtml(a.internId)} · ${escapeHtml(a.university)}</div></td>
+    <td>${escapeHtml(a.designation)}<div style="font-size:11.5px;color:var(--muted)">${fmtDate(a.workFrom)} – ${fmtDate(a.workTo)}</div></td>
+    <td style="max-width:220px;font-size:12px">${a.headRemarks ? escapeHtml(a.headRemarks.slice(0,75)) : '<em style="color:#9aa7b8">Pending Head</em>'}</td>
+    <td>${statusBadge(a.status)}</td>
+    <td><button class="btn btn-gold btn-sm" data-rev="${escapeHtml(a.reference)}">${a.status==='approved'?'Edit / Re-issue':'Approve'}</button></td>
+  </tr>`).join('') : `<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--muted)">No matching records.</td></tr>`;
+}
+
+$('tbody').onclick = e => {
+  const b = e.target.closest('[data-rev]'); if (!b) return;
+  const a = allApps.find(x => x.reference === b.dataset.rev); if (!a) return;
+  const c = a.cert || {};
+  $('mTitle').textContent = `Chief Director Approval — ${a.reference}`;
+  $('mBody').innerHTML = `
+    <div class="meta-grid">
+      <div class="meta-item"><span>Name</span><strong>${escapeHtml(a.name)}</strong></div>
+      <div class="meta-item"><span>Designation</span><strong>${escapeHtml(a.designation)}</strong></div>
+      <div class="meta-item"><span>Intern ID</span><strong>${escapeHtml(a.internId)}</strong></div>
+      <div class="meta-item"><span>University</span><strong>${escapeHtml(a.university)}</strong></div>
+      <div class="meta-item"><span>CNIC</span><strong>${escapeHtml(a.cnic)}</strong></div>
+      <div class="meta-item"><span>Duration</span><strong>${fmtDate(a.workFrom)} – ${fmtDate(a.workTo)}</strong></div>
+    </div>
+    <div class="remark-quote" style="border-left-color:#93a1b5"><div class="rq-title" style="color:#4b5b73">Work Summary</div><p style="margin:0;font-size:13.5px">${escapeHtml(a.summary)}</p></div>
+    ${a.exceptional ? `<div class="remark-quote"><div class="rq-title">Exceptional Work</div><p style="margin:0;font-size:13.5px">${escapeHtml(a.exceptional)}</p></div>` : ''}
+    <div style="background:#f8fafd;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px">
+      <div style="font-size:12px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Remarks Decision</div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px;font-size:13px">
+        <label style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer"><input type="radio" name="m_hr_mode" value="show" ${a.showHeadRemarks!==false?'checked':''}> Approve &amp; Show Head Remarks</label>
+        <label style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer"><input type="radio" name="m_hr_mode" value="hide" ${a.showHeadRemarks===false?'checked':''}> Hide Head Remarks (Director Only)</label>
+      </div>
+      <div class="form-grid">
+        <div><label for="m_hr">Head Remarks (Edit / Approve)</label><textarea id="m_hr" placeholder="No head remarks submitted yet...">${escapeHtml(a.headRemarks||'')}</textarea></div>
+        <div><label for="m_dr">Chief Director Remarks <span style="font-weight:500;color:var(--muted)">(Optional if approving Head remarks only)</span></label><textarea id="m_dr" placeholder="Write Chief Director remarks (optional if approving Head remarks only)...">${escapeHtml(a.directorRemarks||'')}</textarea></div>
+      </div>
+    </div>
+    <div style="background:#fffaf0;border:1px solid #e7c572;border-radius:12px;padding:14px;margin-top:12px">
+      <div style="font-size:12px;font-weight:800;color:#7a550c;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Enabled Signatures on Certificate</div>
+      <div class="form-grid">
+        <label style="display:flex;align-items:center;gap:8px;margin:0;padding:10px 12px;background:#fff;border:1px solid #eadec2;border-radius:10px;cursor:pointer">
+          <input id="m_sig_main" type="checkbox" ${c.showMainSig!==false?'checked':''}>
+          <span><strong>Talha Waheed Asadi</strong> — Chief Program Director</span>
+        </label>
+        <div>
+          <select id="m_extra">
+            <option value="none" ${c.extraSigner==='none'?'selected':''}>Additional Signature: Off</option>
+            <option value="fatima" ${c.extraSigner==='fatima'?'selected':''}>Enable: Fatima Mudassar — President</option>
+            <option value="abubakar" ${c.extraSigner==='abubakar'?'selected':''}>Enable: Abu Bakar — Deputy Director</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="form-grid" style="margin-top:14px">
+      <div><label for="m_cat">Category</label><select id="m_cat"><option value="gold" ${c.category==='gold'?'selected':''}>Gold</option><option value="silver" ${c.category==='silver'?'selected':''}>Silver</option><option value="bronze" ${c.category==='bronze'?'selected':''}>Bronze</option></select></div>
+      <div><label for="m_date">Issue Date</label><input id="m_date" type="date" value="${escapeHtml(c.date||new Date().toISOString().slice(0,10))}"></div>
+      <div class="form-full"><label for="m_title">Heading</label><input id="m_title" type="text" value="${escapeHtml(c.title||'CERTIFICATE OF APPRECIATION')}"></div>
+      <div class="form-full"><label for="m_role">Recognition Text</label><textarea id="m_role">${escapeHtml(c.role||'In recognition of your exceptional dedication, leadership, and valuable contributions for Punjab Inclusivity Program.')}</textarea></div>
+    </div>`;
+  $('mFoot').innerHTML = `<button class="btn btn-light btn-sm" id="btnLoadSt">Open in Studio</button><button class="btn btn-gold" id="btnPub">👑 Final Approve &amp; Publish</button>`;
+  $('modal').classList.add('open');
+
+  $('btnLoadSt').onclick = () => {
+    $('st_recipient').value=a.name; $('st_category').value=$('m_cat').value; $('st_date').value=$('m_date').value;
+    $('st_title').value=$('m_title').value; $('st_role').value=$('m_role').value; $('st_extra').value=$('m_extra').value;
+    $('st_ref').value=a.reference; $('modal').classList.remove('open'); $('tabS').click();
+  };
+  $('btnPub').onclick = async () => {
+    const hr = $('m_hr').value.trim();
+    const dr = $('m_dr').value.trim();
+    const showHR = (document.querySelector('input[name="m_hr_mode"]:checked')||{}).value !== 'hide';
+    if (!dr && !(showHR && hr)) return toast('Please enter Chief Director remarks or approve Head remarks.', 'err');
+    const payload = {
+      headRemarks: hr,
+      showHeadRemarks: showHR,
+      directorRemarks: dr,
+      cert: {
+        category: $('m_cat').value, date: $('m_date').value,
+        title: $('m_title').value.trim()||'CERTIFICATE OF APPRECIATION',
+        role: $('m_role').value.trim(),
+        signatory: 'TALHA WAHEED ASADI',
+        position: 'CHIEF PROGRAM DIRECTOR · PUNJAB INCLUSIVITY PROGRAM',
+        extraSigner: $('m_extra').value,
+        showMainSig: $('m_sig_main').checked
+      }
+    };
+    const res = await API.directorApprove(dirPass, a.reference, payload);
+    if (res.ok) { $('modal').classList.remove('open'); toast(`Certificate ${a.reference} published live!`, 'ok'); loadData(); }
+    else toast(res.error||'Error', 'err');
+  };
+};
+$('mClose').onclick = () => $('modal').classList.remove('open');
+
+function drawStudio(){
+  const d = {
+    recipient:$('st_recipient').value, category:$('st_category').value, date:$('st_date').value,
+    title:$('st_title').value, role:$('st_role').value, signatory:$('st_signatory').value,
+    position:$('st_position').value, extraSigner:$('st_extra').value, reference:$('st_ref').value
+  };
+  renderCertificate($('studioCanvas'), d, abuImg);
+  $('st_badge').textContent = `${(PALETTE[d.category]||PALETTE.gold).label} · 1600×1100`;
+}
+['st_recipient','st_category','st_date','st_title','st_role','st_signatory','st_position','st_extra'].forEach(id => {
+  $(id).addEventListener('input', drawStudio); $(id).addEventListener('change', drawStudio);
+});
+$('st_extra').onchange = () => { $('st_abuWrap').style.display = $('st_extra').value==='abubakar'?'block':'none'; drawStudio(); };
+$('st_abuFile').onchange = e => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload=()=>{abuImg=im;drawStudio();}; im.src=String(r.result||''); }; r.readAsDataURL(f);
+};
+$('st_png').onclick = () => { drawStudio(); downloadPNG($('studioCanvas'), `PIP-Certificate-${($('st_recipient').value||'Recipient').replace(/[^a-z0-9]+/gi,'-')}.png`); };
+$('st_pdf').onclick = () => { drawStudio(); downloadPDF($('studioCanvas'), `PIP-Certificate-${($('st_recipient').value||'Recipient').replace(/[^a-z0-9]+/gi,'-')}.pdf`); };
+</script>
+</body>
+</html>

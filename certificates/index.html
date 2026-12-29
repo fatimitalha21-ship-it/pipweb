@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Punjab Inclusivity Program — E-Certificate & Member Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link rel="canonical" href="https://punjabinclusivityprogram.site/certificates/index.html"></head>
+<body>
+  <div class="ambient-bg"></div>
+  <div class="ambient-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="page">
+    <!-- Top Executive Navigation -->
+    <header class="topbar">
+      <div class="brand">
+        <img onerror="this.onerror=null;this.src='../pip.png'" src="https://res.cloudinary.com/zpk1lvh8/image/upload/v1788480704/844a062e-adc7-458f-8c9a-98fe862c2c1e_2_wxy3rz_2.png" alt="Punjab Inclusivity Program Logo" />
+        <div class="brand-text">
+          <div class="brand-title">Punjab Inclusivity Program</div>
+          <div class="brand-sub">Official E-Certificate Portal</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span id="connPill" class="conn-pill live">Google Sheet Live</span>
+        <button id="btnSignOut" class="btn btn-ghost btn-sm hidden" type="button">Sign Out</button>
+      </div>
+    </header>
+
+    <!-- ===================== VIEW 1: EXECUTIVE LOGIN / SIGN UP ===================== -->
+    <section id="viewAuth" class="auth-wrap anim-up">
+      <!-- Left Institutional Hero -->
+      <div class="auth-hero">
+        <div>
+          <div class="auth-logo-row">
+            <img onerror="this.onerror=null;this.src='../pip.png'" src="https://res.cloudinary.com/zpk1lvh8/image/upload/v1788480704/844a062e-adc7-458f-8c9a-98fe862c2c1e_2_wxy3rz_2.png" alt="PIP Official Seal" />
+            <div>
+              <div style="font-weight:800;font-size:16px;color:#fff">Punjab Inclusivity Program</div>
+              <div style="font-size:11.5px;color:var(--gold-bright);letter-spacing:0.08em;text-transform:uppercase;font-weight:700">Verified Digital Credentials</div>
+            </div>
+          </div>
+          <div class="eyebrow">Member Credential Vault</div>
+          <h1 class="h1">Access & verify your official service certificates.</h1>
+          <p class="soft" style="margin-top:16px;max-width:520px">
+            Sign in with your permanent Internal ID to view every certificate issued to you, download high-resolution PNG and PDF copies with official leadership remarks, or submit a new application.
+          </p>
+
+          <div class="auth-features">
+            <div class="auth-feat">
+              <span class="auth-feat-icon">🛡️</span>
+              <div class="auth-feat-title">Permanent Vault</div>
+              <div class="auth-feat-desc">Every issued certificate remains linked to your account for lifetime access.</div>
+            </div>
+            <div class="auth-feat">
+              <span class="auth-feat-icon">✦</span>
+              <div class="auth-feat-title">Dual-Page Downloads</div>
+              <div class="auth-feat-desc">Export both your certificate and official remarks as crisp PNGs or PDFs.</div>
+            </div>
+            <div class="auth-feat">
+              <span class="auth-feat-icon">⚡</span>
+              <div class="auth-feat-title">Live Cloud Sync</div>
+              <div class="auth-feat-desc">Real-time sequential reference IDs synchronized directly with our database.</div>
+            </div>
+            <div class="auth-feat">
+              <span class="auth-feat-icon">🤝</span>
+              <div class="auth-feat-title">Official Collaboration</div>
+              <div class="auth-feat-desc">Share achievements and collaborate with our official Instagram page.</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+          <span class="muted" style="font-size:12px">Official Channels</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="btn btn-ghost btn-sm" href="https://www.instagram.com/punj.ab_inclusivity_program?utm_source=qr&igsh=MWRsbWkzMWQ4Ym9ybA==" target="_blank" rel="noopener">Instagram</a>
+            <a class="btn btn-ghost btn-sm" href="https://whatsapp.com/channel/0029Vb8hFuC0QeaeU76BxM0O" target="_blank" rel="noopener">WhatsApp Channel</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Glass Form Panel -->
+      <div class="auth-panel">
+        <div class="tab-switch">
+          <button id="tabLogin" class="tab-btn active" type="button">Sign In</button>
+          <button id="tabSignup" class="tab-btn" type="button">Create Account</button>
+        </div>
+
+        <div id="authAlert" class="alert hidden"></div>
+
+        <!-- Login Form -->
+        <form id="formLogin">
+          <div style="margin-bottom:20px">
+            <div class="h2">Welcome back</div>
+            <p class="muted" style="margin-top:4px">Enter your Internal ID (username) or email and password.</p>
+          </div>
+          <div class="field">
+            <label for="loginUser">Username / Internal ID or Email <span class="req">*</span></label>
+            <input id="loginUser" type="text" placeholder="e.g. ayesha.khan or email@example.com" required autocomplete="username" />
+          </div>
+          <div class="field">
+            <label for="loginPass">Password <span class="req">*</span></label>
+            <input id="loginPass" type="password" placeholder="Enter your password" required autocomplete="current-password" />
+          </div>
+          <button id="btnLoginSubmit" class="btn btn-gold btn-lg btn-block" type="submit" style="margin-top:8px">
+            Sign In to Portal
+          </button>
+          <p class="muted" style="text-align:center;margin-top:16px;font-size:12.5px">
+            New to the portal? <a href="#" id="linkToSignup" style="color:var(--gold-bright);font-weight:700;text-decoration:none">Create your account</a>
+          </p>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form id="formSignup" class="hidden">
+          <div style="margin-bottom:16px">
+            <div class="h2">Member Registration</div>
+            <p class="muted" style="margin-top:4px">Register once to manage all your PIP certificates permanently.</p>
+          </div>
+
+          <div class="field">
+            <label for="suUsername">Username (Internal ID) <span class="req">*</span></label>
+            <input id="suUsername" type="text" placeholder="Create a unique username" required />
+            <div class="id-notice">
+              <span>ℹ️</span>
+              <span><strong>Your username is your official Internal ID.</strong> Please choose a clear, memorable ID and keep it safe for future logins.</span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="suFullName">Full Name <span class="req">*</span></label>
+              <input id="suFullName" type="text" placeholder="As printed on certificate" required />
+            </div>
+            <div class="field">
+              <label for="suEmail">Email Address <span class="req">*</span></label>
+              <input id="suEmail" type="email" placeholder="you@example.com" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="suUniversity">University / Institution <span class="req">*</span></label>
+              <input id="suUniversity" type="text" placeholder="Institution name" required />
+            </div>
+            <div class="field">
+              <label for="suRegNo">University Reg. No. <span class="req">*</span></label>
+              <input id="suRegNo" type="text" placeholder="e.g. FA22-BCS-001" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="suCnic">CNIC Number <span class="req">*</span></label>
+              <input id="suCnic" type="text" placeholder="35202-1234567-1" required />
+            </div>
+            <div class="field">
+              <label for="suMobile">Mobile Number <span class="req">*</span></label>
+              <input id="suMobile" type="tel" placeholder="03XX-XXXXXXX" required />
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="suCity">City <span class="req">*</span></label>
+              <input id="suCity" type="text" placeholder="Lahore" required />
+            </div>
+            <div class="field">
+              <label for="suPosition">Role at PIP <span class="req">*</span></label>
+              <input id="suPosition" type="text" placeholder="Ambassador / Intern" required />
+            </div>
+            <div class="field">
+              <label for="suDuration">Duration <span class="req">*</span></label>
+              <input id="suDuration" type="text" placeholder="e.g. 6 Months" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="suPass">Password <span class="req">*</span></label>
+              <input id="suPass" type="password" placeholder="Min. 6 characters" minlength="6" required />
+            </div>
+            <div class="field">
+              <label for="suPassConfirm">Confirm Password <span class="req">*</span></label>
+              <input id="suPassConfirm" type="password" placeholder="Re-enter password" minlength="6" required />
+            </div>
+          </div>
+
+          <button id="btnSignupSubmit" class="btn btn-gold btn-lg btn-block" type="submit" style="margin-top:4px">
+            Create Member Account
+          </button>
+          <p class="muted" style="text-align:center;margin-top:14px;font-size:12.5px">
+            Already registered? <a href="#" id="linkToLogin" style="color:var(--gold-bright);font-weight:700;text-decoration:none">Sign in here</a>
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================== VIEW 2: MEMBER DASHBOARD ===================== -->
+    <section id="viewDash" class="dash-layout hidden anim-up">
+      <aside class="sidebar">
+        <div class="profile-chip">
+          <div id="dashAvatar" class="avatar">P</div>
+          <div style="min-width:0">
+            <div id="dashName" style="font-weight:700;font-size:15px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Member</div>
+            <div id="dashUserId" style="font-size:11.5px;color:var(--gold-bright);font-family:'JetBrains Mono',monospace">ID: —</div>
+          </div>
+        </div>
+        <nav class="side-nav">
+          <button id="navCerts" class="side-item active" type="button">📜 My Certificates</button>
+          <button id="navApply" class="side-item" type="button">✦ Apply for E-Certificate</button>
+          <button id="navRefresh" class="side-item" type="button">↻ Refresh Live Records</button>
+        </nav>
+        <div id="dashMeta" class="side-meta"></div>
+      </aside>
+
+      <main>
+        <!-- Certificates Tab -->
+        <div id="panelCerts">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="eyebrow">Credential Vault</div>
+                <h2 class="h2">My E-Certificates</h2>
+                <p class="muted" style="margin-top:4px">All approved and in-review certificates linked to your account appear here live.</p>
+              </div>
+              <button id="btnQuickApply" class="btn btn-gold" type="button">+ Apply for E-Certificate</button>
+            </div>
+
+            <div class="kpis">
+              <div class="kpi"><div class="kpi-label">Total Applications</div><div id="kpiTotal" class="kpi-val">0</div></div>
+              <div class="kpi"><div class="kpi-label">Approved & Ready</div><div id="kpiApproved" class="kpi-val" style="color:#6ee7b7">0</div></div>
+              <div class="kpi"><div class="kpi-label">Under Review</div><div id="kpiPending" class="kpi-val" style="color:#fcd34d">0</div></div>
+            </div>
+
+            <div id="certList"></div>
+          </div>
+        </div>
+
+        <!-- Apply Form Tab -->
+        <div id="panelApply" class="hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="eyebrow">New Application</div>
+                <h2 class="h2">Apply for Official E-Certificate</h2>
+                <p class="muted" style="margin-top:4px">Complete your service details and verify official channel following before submission.</p>
+              </div>
+              <button id="btnBackToCerts" class="btn btn-ghost btn-sm" type="button">← Back to Vault</button>
+            </div>
+
+            <div id="applyAlert" class="alert hidden"></div>
+
+            <form id="formApply">
+              <div class="grid-2">
+                <div class="field">
+                  <label for="apName">Full Name <span class="req">*</span></label>
+                  <input id="apName" type="text" required />
+                </div>
+                <div class="field">
+                  <label for="apInternId">Internal ID / Username <span class="req">*</span></label>
+                  <input id="apInternId" type="text" required />
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="apUniversity">University / Institution <span class="req">*</span></label>
+                  <input id="apUniversity" type="text" required />
+                </div>
+                <div class="field">
+                  <label for="apRegNo">University Reg. No. <span class="req">*</span></label>
+                  <input id="apRegNo" type="text" required />
+                </div>
+              </div>
+              <div class="grid-3">
+                <div class="field">
+                  <label for="apEmail">Email Address <span class="req">*</span></label>
+                  <input id="apEmail" type="email" required />
+                </div>
+                <div class="field">
+                  <label for="apMobile">Mobile Number <span class="req">*</span></label>
+                  <input id="apMobile" type="tel" required />
+                </div>
+                <div class="field">
+                  <label for="apCnic">CNIC Number <span class="req">*</span></label>
+                  <input id="apCnic" type="text" required />
+                </div>
+              </div>
+              <div class="grid-3">
+                <div class="field">
+                  <label for="apDesignation">Designation / Role <span class="req">*</span></label>
+                  <input id="apDesignation" type="text" placeholder="e.g. Campus Ambassador" required />
+                </div>
+                <div class="field">
+                  <label for="apFrom">Service Start Date <span class="req">*</span></label>
+                  <input id="apFrom" type="date" required />
+                </div>
+                <div class="field">
+                  <label for="apTo">Service End Date <span class="req">*</span></label>
+                  <input id="apTo" type="date" required />
+                </div>
+              </div>
+              <div class="field">
+                <label for="apSummary">Work Summary & Key Responsibilities <span class="req">*</span></label>
+                <textarea id="apSummary" placeholder="Briefly describe the initiatives, campaigns, or leadership duties you completed during your tenure." required></textarea>
+              </div>
+              <div class="field">
+                <label for="apExceptional">Exceptional Contributions (Optional)</label>
+                <textarea id="apExceptional" placeholder="Highlight any notable awards, events, or measurable impact." style="min-height:74px"></textarea>
+              </div>
+
+              <!-- Mandatory Social Follow Verification Gate -->
+              <div class="follow-gate">
+                <div class="eyebrow" style="margin-bottom:4px">Mandatory Verification Step</div>
+                <div class="h3">Follow Official PIP Channels to Unlock Submission</div>
+                <p class="muted" style="margin-top:4px">
+                  Certificates are issued only after verifying that you follow both the official Punjab Inclusivity Program Instagram page and WhatsApp Channel.
+                </p>
+
+                <div class="follow-btns">
+                  <a class="btn btn-insta" href="https://www.instagram.com/punj.ab_inclusivity_program?utm_source=qr&igsh=MWRsbWkzMWQ4Ym9ybA==" target="_blank" rel="noopener">Open Official Instagram</a>
+                  <a class="btn btn-wa" href="https://whatsapp.com/channel/0029Vb8hFuC0QeaeU76BxM0O" target="_blank" rel="noopener">Join WhatsApp Channel</a>
+                </div>
+
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="apInstaUser">Your Instagram Username <span class="req">*</span></label>
+                    <input id="apInstaUser" type="text" placeholder="@yourusername" required />
+                  </div>
+                  <div class="field">
+                    <label for="apWaNumber">WhatsApp Number Used to Follow <span class="req">*</span></label>
+                    <input id="apWaNumber" type="tel" placeholder="03XX-XXXXXXX" required />
+                  </div>
+                </div>
+
+                <label class="check-row">
+                  <input id="apFollowConfirm" type="checkbox" />
+                  <span>I confirm that I have followed the official Punjab Inclusivity Program Instagram page and joined the official WhatsApp Channel using the details entered above.</span>
+                </label>
+              </div>
+
+              <button id="btnApplySubmit" class="btn btn-gold btn-lg btn-block" type="submit" disabled>
+                Submit Certificate Application
+              </button>
+            </form>
+          </div>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <!-- ===================== FULLSCREEN CERTIFICATE & REMARKS SHOWCASE ===================== -->
+  <div id="fsViewer" class="fs-overlay hidden">
+    <div class="fs-inner">
+      <div class="fs-toolbar">
+        <button id="btnCloseFs" class="btn btn-ghost btn-sm" type="button">← Close Viewer</button>
+        <div class="fs-actions">
+          <button id="btnDlPngBoth" class="btn btn-gold btn-sm" type="button">⬇ Download PNGs (Cert + Remarks)</button>
+          <button id="btnDlPdfCert" class="btn btn-navy btn-sm" type="button">⬇ Certificate PDF (1 Page)</button>
+          <button id="btnDlPdfBoth" class="btn btn-green btn-sm" type="button">⬇ Full PDF (Cert + Remarks)</button>
+        </div>
+      </div>
+
+      <div class="fs-congrats">
+        <div style="font-size:26px;margin-bottom:4px">🎉</div>
+        <div style="font-family:var(--font-serif);font-size:24px;font-weight:700;color:#fff">Congratulations on Your Achievement!</div>
+        <p class="soft" style="margin-top:4px;font-size:13.5px">Your official Punjab Inclusivity Program credential has been verified and issued.</p>
+      </div>
+
+      <div class="fs-canvas-wrap">
+        <canvas id="fsCanvas" width="1600" height="1100"></canvas>
+      </div>
+
+      <!-- Official Remarks Section Directly Beneath Certificate -->
+      <div id="fsRemarks" class="remarks-panel"></div>
+
+      <!-- Social Share & Instagram Collaboration Popup Card -->
+      <div id="fsShareCard" class="share-popup">
+        <div class="eyebrow">Celebrate & Share</div>
+        <div class="h2">Share Your Verified Achievement</div>
+        <p class="soft" style="margin-top:6px">
+          Let your network know about your impact with the Punjab Inclusivity Program. Download your PNGs above, then share using the quick options below.
+        </p>
+
+        <div class="share-grid">
+          <button id="btnShareInstaPost" class="btn btn-insta" type="button">Instagram Post</button>
+          <button id="btnShareInstaStory" class="btn btn-insta" type="button">Instagram Story</button>
+          <button id="btnShareWhatsApp" class="btn btn-wa" type="button">WhatsApp Status</button>
+          <button id="btnShareFacebook" class="btn btn-fb" type="button">Facebook</button>
+        </div>
+
+        <div class="collab-note">
+          <span style="font-size:20px;line-height:1.2">🤝</span>
+          <div>
+            <strong>Collaborate With Our Official Page:</strong> When sharing on Instagram, please invite <strong style="color:var(--gold-bright)">@punj.ab_inclusivity_program</strong> as a collaborator on your post or tag us in your story. Our official team will gladly review and accept your collaboration request.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Celebratory Submission Modal -->
+  <div id="congratsModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="congrats-icon">🎉</div>
+      <div class="eyebrow" style="justify-content:center">Application Received</div>
+      <h2 class="h2" style="margin-bottom:10px">Congratulations!</h2>
+      <p id="congratsMsg" class="soft" style="margin-bottom:22px"></p>
+      <button id="btnCloseCongrats" class="btn btn-gold btn-lg btn-block" type="button">View My Dashboard</button>
+    </div>
+  </div>
+
+  <div id="toastWrap" class="toast-wrap"></div>
+
+  <script src="config.js"></script>
+  <script src="pip-assets.js"></script>
+  <script src="pip-cert-engine.js"></script>
+  <script>
+  (function(){
+    const {
+      API, onAssetsReady, escapeHtml, fmtDate, statusBadge, toast,
+      launchConfetti, renderCertificate, downloadPNG, downloadPDF, updateConnPill
+    } = window.PIP;
+
+    const INSTA_URL = "https://www.instagram.com/punj.ab_inclusivity_program?utm_source=qr&igsh=MWRsbWkzMWQ4Ym9ybA==";
+    const INSTA_HANDLE = "@punj.ab_inclusivity_program";
+
+    let session = { username: "", password: "", user: null, certs: [] };
+    let currentCert = null;
+
+    const $ = id => document.getElementById(id);
+
+    function showAlert(elId, msg, isOk=false){
+      const el = $(elId);
+      if (!msg){ el.classList.add('hidden'); return; }
+      el.textContent = msg;
+      el.className = isOk ? 'alert ok' : 'alert';
+      el.classList.remove('hidden');
+    }
+
+    function switchAuthTab(mode){
+      const isLogin = mode === 'login';
+      $('tabLogin').classList.toggle('active', isLogin);
+      $('tabSignup').classList.toggle('active', !isLogin);
+      $('formLogin').classList.toggle('hidden', !isLogin);
+      $('formSignup').classList.toggle('hidden', isLogin);
+      showAlert('authAlert', '');
+    }
+
+    function openPortalTab(){
+      if (!['#create-account', '#sign-in'].includes(location.hash)) return;
+      switchAuthTab(location.hash === '#create-account' ? 'signup' : 'login');
+      requestAnimationFrame(() => document.querySelector('.auth-panel').scrollIntoView({block:'start'}));
+    }
+    openPortalTab();
+    window.addEventListener('hashchange', openPortalTab);
+    $('tabLogin').onclick = () => switchAuthTab('login');
+    $('tabSignup').onclick = () => switchAuthTab('signup');
+    $('linkToSignup').onclick = e => { e.preventDefault(); switchAuthTab('signup'); };
+    $('linkToLogin').onclick = e => { e.preventDefault(); switchAuthTab('login'); };
+
+    function switchDashTab(tab){
+      const isCerts = tab === 'certs';
+      $('panelCerts').classList.toggle('hidden', !isCerts);
+      $('panelApply').classList.toggle('hidden', isCerts);
+      $('navCerts').classList.toggle('active', isCerts);
+      $('navApply').classList.toggle('active', !isCerts);
+      if (!isCerts && session.user) prefillApplyForm();
+    }
+
+    $('navCerts').onclick = () => switchDashTab('certs');
+    $('navApply').onclick = () => switchDashTab('apply');
+    $('btnQuickApply').onclick = () => switchDashTab('apply');
+    $('btnBackToCerts').onclick = () => switchDashTab('certs');
+
+    $('btnSignOut').onclick = () => {
+      session = { username: "", password: "", user: null, certs: [] };
+      $('viewDash').classList.add('hidden');
+      $('btnSignOut').classList.add('hidden');
+      $('viewAuth').classList.remove('hidden');
+      $('formLogin').reset();
+      showAlert('authAlert', '');
+      toast('Signed out successfully.', 'ok');
+    };
+
+    function prefillApplyForm(){
+      const u = session.user || {};
+      if (!$('apName').value) $('apName').value = u.fullName || '';
+      if (!$('apInternId').value) $('apInternId').value = u.username || '';
+      if (!$('apUniversity').value) $('apUniversity').value = u.university || '';
+      if (!$('apRegNo').value) $('apRegNo').value = u.regNo || '';
+      if (!$('apEmail').value) $('apEmail').value = u.email || '';
+      if (!$('apMobile').value) $('apMobile').value = u.mobile || '';
+      if (!$('apCnic').value) $('apCnic').value = u.cnic || '';
+      if (!$('apDesignation').value) $('apDesignation').value = u.position || '';
+      validateFollowGate();
+    }
+
+    function validateFollowGate(){
+      const ig = $('apInstaUser').value.trim();
+      const wa = $('apWaNumber').value.trim();
+      const ok = $('apFollowConfirm').checked;
+      $('btnApplySubmit').disabled = !(ig.length >= 2 && wa.length >= 7 && ok);
+    }
+    ['apInstaUser','apWaNumber'].forEach(id => $(id).addEventListener('input', validateFollowGate));
+    $('apFollowConfirm').addEventListener('change', validateFollowGate);
+
+    function renderDashboard(){
+      const u = session.user || {};
+      const certs = session.certs || [];
+      $('dashName').textContent = u.fullName || u.username || 'Member';
+      $('dashUserId').textContent = 'Internal ID: ' + (u.username || '—');
+      $('dashAvatar').textContent = String(u.fullName || u.username || 'P').trim().charAt(0).toUpperCase();
+      $('dashMeta').innerHTML =
+        `<div><strong>University:</strong> ${escapeHtml(u.university || '—')}</div>` +
+        `<div><strong>Role:</strong> ${escapeHtml(u.position || '—')}</div>` +
+        `<div><strong>City:</strong> ${escapeHtml(u.city || '—')}</div>` +
+        `<div><strong>Email:</strong> ${escapeHtml(u.email || '—')}</div>`;
+
+      const approvedCount = certs.filter(c => c.status === 'approved').length;
+      const pendingCount = certs.filter(c => c.status === 'pending_head' || c.status === 'pending_director').length;
+      $('kpiTotal').textContent = certs.length;
+      $('kpiApproved').textContent = approvedCount;
+      $('kpiPending').textContent = pendingCount;
+
+      const wrap = $('certList');
+      if (!certs.length){
+        wrap.innerHTML = `<div class="empty">
+          <div style="font-size:34px;margin-bottom:10px">📂</div>
+          <div class="h3">No Certificates Yet</div>
+          <p class="muted" style="max-width:420px;margin:8px auto 18px">Your issued credentials will appear here permanently once approved. Ready to request your first certificate?</p>
+          <button class="btn btn-gold" type="button" id="emptyApplyBtn">Apply for E-Certificate</button>
+        </div>`;
+        $('emptyApplyBtn').onclick = () => switchDashTab('apply');
+        return;
+      }
+
+      wrap.innerHTML = `<div class="cert-grid">` + certs.map((c, idx) => {
+        const isApp = c.status === 'approved';
+        return `<div class="cert-card">
+          <div class="cert-card-top">
+            <div>
+              <div class="cert-ref">${escapeHtml(c.reference)}</div>
+              <div class="h3" style="margin-top:4px">${escapeHtml(c.designation || 'Program Member')}</div>
+            </div>
+            ${statusBadge(c.status)}
+          </div>
+          <div class="muted" style="font-size:12.5px">
+            <div><strong>Recipient:</strong> ${escapeHtml(c.name)}</div>
+            <div><strong>Duration:</strong> ${escapeHtml(fmtDate(c.workFrom))} to ${escapeHtml(fmtDate(c.workTo))}</div>
+            <div><strong>Category:</strong> ${escapeHtml(((c.cert && c.cert.category) || 'gold').toUpperCase())}</div>
+          </div>
+          ${isApp
+            ? `<button class="btn btn-gold btn-block" type="button" data-view-idx="${idx}">View & Download Certificate</button>`
+            : `<div class="btn btn-ghost btn-block" style="cursor:default;opacity:.75">${c.status === 'rejected' ? 'Revision Requested' : 'Verification in Progress'}</div>`
+          }
+        </div>`;
+      }).join('') + `</div>`;
+
+      wrap.querySelectorAll('[data-view-idx]').forEach(btn => {
+        btn.onclick = () => openFullscreenCertificate(certs[Number(btn.dataset.viewIdx)]);
+      });
+    }
+
+    function openFullscreenCertificate(rec){
+      currentCert = rec;
+      $('fsViewer').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+      onAssetsReady(() => {
+        renderCertificate($('fsCanvas'), Object.assign({}, rec.cert || {}, {
+          name: rec.name,
+          reference: rec.reference
+        }));
+      });
+
+      const parts = [];
+      parts.push(`<div class="eyebrow">Official Verification Record</div>`);
+      parts.push(`<div class="h2">Remarks & Service Summary</div>`);
+      parts.push(`<p class="muted" style="margin-top:4px">Reference ID: <strong style="color:var(--gold-bright)">${escapeHtml(rec.reference)}</strong> · Issued to <strong>${escapeHtml(rec.name)}</strong></p>`);
+
+      if (rec.summary){
+        parts.push(`<div class="remark-card summary"><div class="remark-title">Work Summary</div><div class="remark-body" style="font-style:normal">${escapeHtml(rec.summary)}</div></div>`);
+      }
+      if (rec.exceptional){
+        const ex = String(rec.exceptional).replace(/\n?\[Follow Verified\].*/i, '').trim();
+        if (ex){
+          parts.push(`<div class="remark-card"><div class="remark-title">Exceptional Contribution</div><div class="remark-body" style="font-style:normal">${escapeHtml(ex)}</div></div>`);
+        }
+      }
+      if (rec.headRemarks && rec.showHeadRemarks !== false){
+        parts.push(`<div class="remark-card"><div class="remark-title">Program Head Remarks — ${escapeHtml(rec.headBy || 'Program Head')}</div><div class="remark-body">"${escapeHtml(rec.headRemarks)}"</div></div>`);
+      }
+      if (rec.directorRemarks){
+        parts.push(`<div class="remark-card director"><div class="remark-title">Chief Director Remarks — ${escapeHtml(rec.directorBy || 'TALHA WAHEED ASADI')}</div><div class="remark-body">"${escapeHtml(rec.directorRemarks)}"</div></div>`);
+      }
+      $('fsRemarks').innerHTML = parts.join('');
+      launchConfetti();
+    }
+
+    $('btnCloseFs').onclick = () => {
+      $('fsViewer').classList.add('hidden');
+      document.body.style.overflow = '';
+    };
+
+    $('btnDlPngBoth').onclick = () => {
+      if (!currentCert) return;
+      downloadPNG($('fsCanvas'), `PIP_Certificate_${currentCert.reference}.png`, currentCert);
+    };
+    $('btnDlPdfCert').onclick = () => {
+      if (!currentCert) return;
+      downloadPDF($('fsCanvas'), `PIP_Certificate_${currentCert.reference}.pdf`, currentCert, false);
+    };
+    $('btnDlPdfBoth').onclick = () => {
+      if (!currentCert) return;
+      downloadPDF($('fsCanvas'), `PIP_Certificate_With_Remarks_${currentCert.reference}.pdf`, currentCert, true);
+    };
+
+    function getShareCaption(){
+      if (!currentCert) return '';
+      return `Honored to receive my verified ${currentCert.cert && currentCert.cert.title ? currentCert.cert.title : 'Certificate of Appreciation'} as ${currentCert.designation || 'Member'} from the Punjab Inclusivity Program! (Ref: ${currentCert.reference})\n\nCollaborating with ${INSTA_HANDLE} #PunjabInclusivityProgram #PIP #Leadership`;
+    }
+
+    async function copyText(text, msg){
+      try { await navigator.clipboard.writeText(text); toast(msg, 'ok'); }
+      catch(e) { toast('Caption ready! Please paste it when posting.', 'ok'); }
+    }
+
+    $('btnShareInstaPost').onclick = async () => {
+      await copyText(getShareCaption(), `Caption copied! Invite ${INSTA_HANDLE} as collaborator on your post.`);
+      window.open(INSTA_URL, '_blank', 'noopener');
+    };
+    $('btnShareInstaStory').onclick = async () => {
+      await copyText(`${INSTA_HANDLE} — Verified E-Certificate (${currentCert ? currentCert.reference : ''})`, `Tag copied! Upload your PNG to your Story and tag ${INSTA_HANDLE}.`);
+      window.open(INSTA_URL, '_blank', 'noopener');
+    };
+    $('btnShareWhatsApp').onclick = () => {
+      const url = 'https://wa.me/?text=' + encodeURIComponent(getShareCaption());
+      window.open(url, '_blank', 'noopener');
+      toast('Opening WhatsApp to share your achievement!', 'ok');
+    };
+    $('btnShareFacebook').onclick = async () => {
+      await copyText(getShareCaption(), 'Achievement caption copied for Facebook!');
+      window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(INSTA_URL), '_blank', 'noopener');
+    };
+
+    // LOGIN
+    $('formLogin').onsubmit = async e => {
+      e.preventDefault();
+      showAlert('authAlert', '');
+      const btn = $('btnLoginSubmit');
+      btn.disabled = true; btn.textContent = 'Verifying...';
+      try {
+        const username = $('loginUser').value.trim();
+        const password = $('loginPass').value;
+        const res = await API.post({ action: 'user_login', username, password });
+        if (!res.ok) throw new Error(res.error || 'Invalid login credentials.');
+        session = { username, password, user: res.user, certs: res.certificates || [] };
+        $('viewAuth').classList.add('hidden');
+        $('viewDash').classList.remove('hidden');
+        $('btnSignOut').classList.remove('hidden');
+        switchDashTab('certs');
+        renderDashboard();
+        toast(`Welcome back, ${res.user.fullName || res.user.username}!`, 'ok');
+      } catch(err){
+        showAlert('authAlert', err.message || 'Unable to sign in.');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Sign In to Portal';
+      }
+    };
+
+    // SIGN UP
+    $('formSignup').onsubmit = async e => {
+      e.preventDefault();
+      showAlert('authAlert', '');
+      const pw = $('suPass').value;
+      if (pw !== $('suPassConfirm').value){
+        showAlert('authAlert', 'Passwords do not match.');
+        return;
+      }
+      const btn = $('btnSignupSubmit');
+      btn.disabled = true; btn.textContent = 'Creating Account...';
+      try {
+        const data = {
+          username: $('suUsername').value.trim(),
+          fullName: $('suFullName').value.trim(),
+          email: $('suEmail').value.trim(),
+          university: $('suUniversity').value.trim(),
+          regNo: $('suRegNo').value.trim(),
+          cnic: $('suCnic').value.trim(),
+          mobile: $('suMobile').value.trim(),
+          city: $('suCity').value.trim(),
+          position: $('suPosition').value.trim(),
+          duration: $('suDuration').value.trim(),
+          password: pw
+        };
+        const res = await API.post({ action: 'signup', data });
+        if (!res.ok) throw new Error(res.error || 'Registration failed.');
+        switchAuthTab('login');
+        $('loginUser').value = data.username;
+        showAlert('authAlert', `Account created successfully! Your Internal ID is "${data.username}". Please sign in now.`, true);
+        launchConfetti();
+        toast('Account registered! Please sign in.', 'ok');
+      } catch(err){
+        showAlert('authAlert', err.message || 'Unable to create account.');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Create Member Account';
+      }
+    };
+
+    // REFRESH DASHBOARD
+    $('navRefresh').onclick = async () => {
+      if (!session.username) return;
+      toast('Refreshing records from Google Sheet...', 'ok');
+      try {
+        const res = await API.post({ action: 'user_dashboard', username: session.username, password: session.password });
+        if (!res.ok) throw new Error(res.error || 'Refresh failed.');
+        session.user = res.user;
+        session.certs = res.certificates || [];
+        renderDashboard();
+        toast('Records synchronized live!', 'ok');
+      } catch(err){
+        toast(err.message || 'Could not refresh records.', 'err');
+      }
+    };
+
+    // APPLY FOR E-CERTIFICATE
+    $('formApply').onsubmit = async e => {
+      e.preventDefault();
+      showAlert('applyAlert', '');
+      const btn = $('btnApplySubmit');
+      btn.disabled = true; btn.textContent = 'Submitting Application...';
+      try {
+        const data = {
+          name: $('apName').value.trim(),
+          internId: $('apInternId').value.trim(),
+          university: $('apUniversity').value.trim(),
+          regNo: $('apRegNo').value.trim(),
+          email: $('apEmail').value.trim(),
+          mobile: $('apMobile').value.trim(),
+          cnic: $('apCnic').value.trim(),
+          designation: $('apDesignation').value.trim(),
+          workFrom: $('apFrom').value,
+          workTo: $('apTo').value,
+          summary: $('apSummary').value.trim(),
+          exceptional: $('apExceptional').value.trim(),
+          instaUsername: $('apInstaUser').value.trim(),
+          waFollowNumber: $('apWaNumber').value.trim()
+        };
+        const res = await API.post({ action: 'apply', data });
+        if (!res.ok) throw new Error(res.error || 'Submission failed.');
+        const ref = (res.record && res.record.reference) || 'Assigned';
+        $('congratsMsg').textContent = `Your application has been submitted successfully with Reference ID ${ref}. Our Program Head and Chief Director will review it shortly.`;
+        $('congratsModal').classList.remove('hidden');
+        launchConfetti();
+        $('formApply').reset();
+        $('apFollowConfirm').checked = false;
+        validateFollowGate();
+        // Refresh vault
+        const dRes = await API.post({ action: 'user_dashboard', username: session.username, password: session.password });
+        if (dRes.ok){ session.certs = dRes.certificates || []; renderDashboard(); }
+      } catch(err){
+        showAlert('applyAlert', err.message || 'Could not submit application.');
+      } finally {
+        btn.textContent = 'Submit Certificate Application';
+        validateFollowGate();
+      }
+    };
+
+    $('btnCloseCongrats').onclick = () => {
+      $('congratsModal').classList.add('hidden');
+      switchDashTab('certs');
+    };
+
+    updateConnPill();
+  })();
+  </script>
+</body>
+</html>

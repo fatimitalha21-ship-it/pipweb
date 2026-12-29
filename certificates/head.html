@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIP Head Portal | Private Review Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css">
+<meta name="robots" content="noindex"><meta name="robots" content="noindex"></head>
+<body>
+<div class="ambient-bg"></div><div class="ambient-grid"></div><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark" style="background:#fff;padding:3px"><img src="https://res.cloudinary.com/zpk1lvh8/image/upload/v1788480704/844a062e-adc7-458f-8c9a-98fe862c2c1e_2_wxy3rz_2.png" alt="PIP" style="width:100%;height:100%;object-fit:contain"></div>
+      <div>
+        <h1>PIP Program Head Portal</h1>
+        <p>Confidential Review &amp; Remarks Dashboard</p>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span class="conn-pill" id="connPill">Checking...</span>
+      <button class="btn btn-light btn-sm" id="logoutBtn" style="display:none" type="button">Logout</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div id="loginCard" class="card login-card">
+    <h2>Head Portal Sign In</h2>
+    <p class="sub">Authorized Punjab Inclusivity Program heads only. Review member applications, add official remarks, and approve for Chief Director final review.</p>
+    <form id="loginForm">
+      <div style="margin-bottom:14px"><label for="u">Username</label><input id="u" type="text" required placeholder="Enter your authorized Head username"></div>
+      <div style="margin-bottom:18px"><label for="p">Password</label><input id="p" type="password" required placeholder="••••••••"></div>
+      <button class="btn btn-navy" style="width:100%" id="loginBtn" type="submit">Sign In</button>
+    </form>
+  </div>
+
+  <div id="dashWrap" style="display:none">
+    <div class="kpi-grid" id="kpis"></div>
+    <div class="card">
+      <div class="filter-bar">
+        <div class="filter-pills" id="filters">
+          <button class="pill-btn active" data-f="all">All</button>
+          <button class="pill-btn" data-f="pending_head">Pending Head</button>
+          <button class="pill-btn" data-f="pending_director">Sent to Director</button>
+          <button class="pill-btn" data-f="approved">Approved</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input id="searchBox" type="text" placeholder="Filter name, ID, university..." style="max-width:250px">
+          <button class="btn btn-light btn-sm" id="refreshBtn" type="button">↻ Refresh</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ref ID</th><th>Member &amp; Intern ID</th><th>Designation &amp; University</th><th>Status</th><th>Submitted</th><th>Action</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="modal-backdrop" id="modal">
+  <div class="modal">
+    <div class="modal-head"><h3 id="mTitle">Review</h3><button class="btn btn-light btn-sm" id="mClose" type="button">✕ Close</button></div>
+    <div class="modal-body" id="mBody"></div>
+    <div class="modal-foot" id="mFoot"></div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+<footer>Punjab Inclusivity Program · Private Head Portal</footer>
+
+<script src="config.js"></script>
+<script src="pip-cert-engine.js"></script>
+<script>
+const { API, escapeHtml, fmtDate, statusBadge, toast, updateConnPill } = window.PIP;
+const $ = id => document.getElementById(id);
+let headPass = '', allApps = [], filter = 'all';
+updateConnPill();
+
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('loginBtn').disabled = true;
+  try {
+    const res = await API.login('head', $('u').value.trim(), $('p').value);
+    if (!res.ok) return toast(res.error || 'Invalid credentials', 'err');
+    headPass = $('p').value;
+    $('loginCard').style.display = 'none'; $('dashWrap').style.display = 'block'; $('logoutBtn').style.display = 'inline-flex';
+    await loadData();
+  } catch(err) { toast(err.message, 'err'); }
+  finally { $('loginBtn').disabled = false; }
+});
+$('logoutBtn').onclick = () => { headPass=''; $('dashWrap').style.display='none'; $('loginCard').style.display='block'; $('logoutBtn').style.display='none'; $('p').value=''; };
+$('refreshBtn').onclick = loadData;
+$('searchBox').oninput = render;
+$('filters').onclick = e => {
+  const b = e.target.closest('[data-f]'); if (!b) return;
+  filter = b.dataset.f;
+  $('filters').querySelectorAll('.pill-btn').forEach(x => x.classList.toggle('active', x===b));
+  render();
+};
+
+async function loadData(){
+  try {
+    const res = await API.list('head', headPass);
+    if (!res.ok) return toast(res.error||'Failed to load', 'err');
+    allApps = res.records || [];
+    render();
+  } catch(err) { toast(err.message, 'err'); }
+}
+
+function render(){
+  const p = allApps.filter(a=>a.status==='pending_head').length;
+  const d = allApps.filter(a=>a.status==='pending_director').length;
+  const o = allApps.filter(a=>a.status==='approved').length;
+  $('kpis').innerHTML = `
+    <div class="kpi"><div class="k-lbl">Total</div><div class="k-val">${allApps.length}</div></div>
+    <div class="kpi"><div class="k-lbl">Pending Head</div><div class="k-val" style="color:var(--warn)">${p}</div></div>
+    <div class="kpi"><div class="k-lbl">Sent to Director</div><div class="k-val" style="color:var(--info)">${d}</div></div>
+    <div class="kpi"><div class="k-lbl">Approved</div><div class="k-val" style="color:var(--ok)">${o}</div></div>`;
+  const q = $('searchBox').value.trim().toLowerCase();
+  const rows = allApps.filter(a => (filter==='all'||a.status===filter) && (!q || a.name.toLowerCase().includes(q) || a.reference.toLowerCase().includes(q) || (a.university||'').toLowerCase().includes(q)));
+  $('tbody').innerHTML = rows.length ? rows.map(a => `<tr>
+    <td><strong>${escapeHtml(a.reference)}</strong></td>
+    <td><strong>${escapeHtml(a.name)}</strong><div style="font-size:11.5px;color:var(--muted)">${escapeHtml(a.internId)} · ${escapeHtml(a.mobile)}</div></td>
+    <td>${escapeHtml(a.designation)}<div style="font-size:11.5px;color:var(--muted)">${escapeHtml(a.university)}</div></td>
+    <td>${statusBadge(a.status)}</td>
+    <td style="font-size:12px;color:var(--muted)">${new Date(Number(a.submittedAt)).toLocaleDateString()}</td>
+    <td><button class="btn btn-navy btn-sm" data-rev="${escapeHtml(a.reference)}">Review</button></td>
+  </tr>`).join('') : `<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--muted)">No matching records.</td></tr>`;
+}
+
+$('tbody').onclick = e => {
+  const b = e.target.closest('[data-rev]'); if (!b) return;
+  const a = allApps.find(x => x.reference === b.dataset.rev); if (!a) return;
+  $('mTitle').textContent = `Head Review — ${a.reference}`;
+  $('mBody').innerHTML = `
+    <div class="meta-grid">
+      <div class="meta-item"><span>Name</span><strong>${escapeHtml(a.name)}</strong></div>
+      <div class="meta-item"><span>Intern ID</span><strong>${escapeHtml(a.internId)}</strong></div>
+      <div class="meta-item"><span>Designation</span><strong>${escapeHtml(a.designation)}</strong></div>
+      <div class="meta-item"><span>University</span><strong>${escapeHtml(a.university)}</strong></div>
+      <div class="meta-item"><span>Reg No</span><strong>${escapeHtml(a.regNo)}</strong></div>
+      <div class="meta-item"><span>CNIC</span><strong>${escapeHtml(a.cnic)}</strong></div>
+      <div class="meta-item"><span>Duration</span><strong>${fmtDate(a.workFrom)} – ${fmtDate(a.workTo)}</strong></div>
+    </div>
+    <div class="remark-quote" style="border-left-color:#93a1b5"><div class="rq-title" style="color:#4b5b73">Work Summary</div><p style="margin:0;font-size:13.5px">${escapeHtml(a.summary)}</p></div>
+    ${a.exceptional ? `<div class="remark-quote"><div class="rq-title">Exceptional Work</div><p style="margin:0;font-size:13.5px">${escapeHtml(a.exceptional)}</p></div>` : ''}
+    <div style="margin-top:14px"><label for="m_by">Reviewed By (Head Name / Wing)</label><input id="m_by" type="text" value="${escapeHtml(a.headBy||'Program Head, Punjab Network')}"></div>
+    <div style="margin-top:12px"><label for="m_rem">Head Remarks <span class="req">*</span></label><textarea id="m_rem" placeholder="Write remarks for Chief Director & certificate record...">${escapeHtml(a.headRemarks||'')}</textarea></div>`;
+  $('mFoot').innerHTML = `<button class="btn btn-danger btn-sm" id="btnRej">Request Revision</button><button class="btn btn-ok" id="btnApp">✓ Approve &amp; Forward to Chief Director</button>`;
+  $('modal').classList.add('open');
+
+  $('btnApp').onclick = async () => {
+    const rem = $('m_rem').value.trim(); if (!rem) return toast('Head remarks are required.', 'err');
+    const res = await API.headUpdate(headPass, a.reference, 'approve', rem, $('m_by').value.trim());
+    if (res.ok) { $('modal').classList.remove('open'); toast(`Forwarded ${a.reference} to Chief Director!`, 'ok'); loadData(); }
+    else toast(res.error||'Error', 'err');
+  };
+  $('btnRej').onclick = async () => {
+    const res = await API.headUpdate(headPass, a.reference, 'reject', $('m_rem').value.trim()||'Needs clarification.', $('m_by').value.trim());
+    if (res.ok) { $('modal').classList.remove('open'); toast(`Marked ${a.reference} for revision.`, 'info'); loadData(); }
+    else toast(res.error||'Error', 'err');
+  };
+};
+$('mClose').onclick = () => $('modal').classList.remove('open');
+</script>
+</body>
+</html>
